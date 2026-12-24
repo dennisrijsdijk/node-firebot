@@ -1,37 +1,37 @@
-import { EventEmitter } from "events";
-import { WebsocketEvents, WebsocketMessage } from "./types/websocket";
+import { WebsocketMessage } from "./types/websocket";
 
-export class FirebotWebSocket {
-    private _eventEmitter: EventEmitter;
+export abstract class GenericFirebotWebSocket {
     private _ws?: WebSocket;
     private _url: string;
+    private _subscriptionType: string;
     private _pingInterval?: NodeJS.Timeout;
     private _pongTimeout?: NodeJS.Timeout;
     private readonly _pingIntervalMs = 15_000;
     private readonly _pongTimeoutMs = 15_000;
 
-    constructor(host: string, port: number, secure = false) {
-        this._eventEmitter = new EventEmitter();
+    constructor(subscriptionType: string, host: string, port: number, secure = false) {
+        this._subscriptionType = subscriptionType;
         const protocol = secure ? "wss" : "ws";
         this._url = `${protocol}://${host}:${port}`;
     }
 
-    on<TKey extends keyof WebsocketEvents>(event: TKey, listener: (data: WebsocketEvents[TKey]) => void): void {
-        this._eventEmitter.on(event as string, listener);
-    }
+    protected abstract onOpen(): Promise<void> | void;
 
-    off<TKey extends keyof WebsocketEvents>(event: TKey, listener: (data: WebsocketEvents[TKey]) => void): void {
-        this._eventEmitter.off(event as string, listener);
-    }
+    protected abstract onMessage(message: WebsocketMessage): Promise<void> | void;
 
-    private emit<TKey extends keyof WebsocketEvents>(event: TKey, data: WebsocketEvents[TKey]): void {
-        this._eventEmitter.emit(event as string, data);
-    }
+    protected abstract onClose(code: number, reason: string): Promise<void> | void;
+
+    protected abstract onError(error: Error): Promise<void> | void;
 
     private handleMessage(ev: MessageEvent<string>): void {
         const messageData: WebsocketMessage = JSON.parse(ev.data);
 
         if (
+            messageData.type === "response" && messageData.id === 0 && messageData.name === "success"
+        ) {
+            void this.onOpen();
+            this.startKeepAlive();
+        } else if (
             messageData.type === "response" &&
             messageData.id === 0 &&
             messageData.name === "error" &&
@@ -40,31 +40,17 @@ export class FirebotWebSocket {
             this.handlePong();
             return;
         }
-        
-        this.emit("message", ev.data);
 
-        if (messageData.type === "event") {
-            this.emit(messageData.name, messageData.data);
-            return;
-        }
-
-        if (messageData.type === "response") {
-            if (messageData.id === 0 && messageData.name === "success") {
-                this.emit("connected", undefined);
-                this.startKeepAlive();
-                return;
-            }
-            this.emit("response", { id: messageData.id, name: messageData.name, data: messageData.data });
-        }
+        void this.onMessage(messageData);
     }
 
     private handleOpen(): void {
-        this.send("subscribe-events", {}, 0);
+        this.send(this._subscriptionType, {}, 0);
     }
 
     private handleClose(ev: CloseEvent): void {
         this.stopKeepAlive();
-        this.emit("disconnected", { code: ev.code, reason: ev.reason });
+        void this.onClose(ev.code, ev.reason);
         if (!this._ws) {
             return;
         }
@@ -74,10 +60,10 @@ export class FirebotWebSocket {
     }
 
     private handleError(ev: Event): void {
-        this.emit("error", (ev as ErrorEvent).error);
+        void this.onError((ev as ErrorEvent).error);
     }
 
-    connect(): void {
+    public connect(): void {
         this.disconnect(4001);
 
         this._ws = new WebSocket(this._url);
@@ -87,11 +73,11 @@ export class FirebotWebSocket {
         this._ws.onerror = this.handleError.bind(this);
     }
 
-    disconnect(code?: number, message?: string): void {
+    public disconnect(code?: number, message?: string): void {
         this._ws?.close(code, message);
     }
 
-    send(name: string, data?: object, id?: number | string) {
+    protected send(name: string, data?: object, id?: number | string) {
         if (!this._ws || this._ws.readyState !== WebSocket.OPEN) {
             throw new Error("WebSocket is not connected");
         }
@@ -136,7 +122,7 @@ export class FirebotWebSocket {
         }
 
         this._pongTimeout = setTimeout(() => this.handlePongTimeout(), this._pongTimeoutMs);
-        this.send("subscribe-events", {}, 0);
+        this.send(this._subscriptionType, {}, 0);
     }
 
     private handlePong(): void {
@@ -147,7 +133,7 @@ export class FirebotWebSocket {
     }
 
     private handlePongTimeout(): void {
-        this.emit("error", new Error("WebSocket pong timeout"));
+        this.onError(new Error("WebSocket pong timeout"));
         // Close with a specific code to indicate timeout.
         this.disconnect(4002, "Pong timeout");
     }

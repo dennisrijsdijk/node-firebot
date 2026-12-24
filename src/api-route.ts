@@ -18,8 +18,8 @@ export class ApiRoute {
         return response;
     }
 
-    private async getRequest(endpoint: string): Promise<Response> {
-        const response = await fetch(`${endpoint}`);
+    private async getRequest(endpoint: string, headers: HeadersInit = {}): Promise<Response> {
+        const response = await fetch(`${endpoint}`, { headers });
         return this.handleError(response);
     }
 
@@ -32,15 +32,16 @@ export class ApiRoute {
      * @param body - The request body for methods like POST (optional).
      * @returns {Promise<Response>} The response from the API.
      */
-    protected async fetch(method: string, endpoint: string, body?: object): Promise<Response> {
+    protected async fetch(method: string, endpoint: string, body?: object, headers: HeadersInit = {}): Promise<Response> {
         if (method === "GET") {
-            return this.getRequest(endpoint);
+            return this.getRequest(endpoint, headers);
         }
 
         const response = await fetch(`${endpoint}`, {
             method,
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                ...headers
             },
             body: body ? JSON.stringify(body) : undefined
         });

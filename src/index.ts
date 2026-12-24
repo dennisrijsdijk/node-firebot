@@ -1,4 +1,6 @@
 import { CommandsRoute } from "./routes/commands";
+import { ControlDeckEvents } from "./routes/control-deck-events";
+import { ControlDeckRoute } from "./routes/control-deck";
 import { CountersRoute } from "./routes/counters";
 import { CurrencyRoute } from "./routes/currency";
 import { CustomRolesRoute } from "./routes/custom-roles";
@@ -11,7 +13,7 @@ import { ReplaceVariablesRoute } from "./routes/replace-variables";
 import { StatusRoute } from "./routes/status";
 import { TimersRoute } from "./routes/timers";
 import { ViewersRoute } from "./routes/viewers";
-import { FirebotWebSocket } from "./websocket";
+import { FirebotWebSocket } from "./routes/firebot-websocket";
 import type { ApiRoute } from "./api-route";
 
 export class FirebotClient {
@@ -21,6 +23,7 @@ export class FirebotClient {
 
     // routes
     private _commandsRoute: CommandsRoute;
+    private _controlDeckRoute: ControlDeckRoute;
     private _countersRoute: CountersRoute;
     private _currencyRoute: CurrencyRoute;
     private _customRolesRoute: CustomRolesRoute;
@@ -34,10 +37,19 @@ export class FirebotClient {
     private _timersRoute: TimersRoute;
     private _viewersRoute: ViewersRoute;
 
+    private _controlDeckEvents: ControlDeckEvents;
     private _ws: FirebotWebSocket;
 
     get commands(): CommandsRoute {
         return this._commandsRoute;
+    }
+
+    get controlDeckEvents(): ControlDeckEvents {
+        return this._controlDeckEvents;
+    }
+
+    get controlDeck(): ControlDeckRoute {
+        return this._controlDeckRoute;
     }
 
     get counters(): CountersRoute {
@@ -105,6 +117,7 @@ export class FirebotClient {
 
         // initialize routes
         this._commandsRoute = new CommandsRoute(this, this.baseUrl);
+        this._controlDeckRoute = new ControlDeckRoute(this, this.baseUrl);
         this._countersRoute = new CountersRoute(this, this.baseUrl);
         this._currencyRoute = new CurrencyRoute(this, this.baseUrl);
         this._customRolesRoute = new CustomRolesRoute(this, this.baseUrl);
@@ -118,6 +131,7 @@ export class FirebotClient {
         this._timersRoute = new TimersRoute(this, this.baseUrl);
         this._viewersRoute = new ViewersRoute(this, this.baseUrl);
 
+        this._controlDeckEvents = new ControlDeckEvents(this.host, this.port, secure);
         this._ws = new FirebotWebSocket(this.host, this.port, secure);
     }
 }

@@ -37,7 +37,7 @@ export type WebsocketEvents = {
     "viewer-metadata:created": ViewerMetadataUpdate;
     "viewer-metadata:updated": ViewerMetadataUpdate;
     "viewer-metadata:deleted": ViewerMetadataUpdate;
-    "message": string;
+    "message": WebsocketMessage;
     "response": { id: number | string, name: "error" | "success", data?: unknown };
     "connected": void;
     "disconnected": { code: number, reason?: string };

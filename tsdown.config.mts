@@ -18,6 +18,10 @@ export default defineConfig({
     mangle: true,
     compress: true,
   },
+  // Fixes `Could not resolve '../twurple-private-types'`
+  deps: {
+    neverBundle: ["@crowbartools/firebot-types"],
+  },
   outputOptions: {
     banner: `/**!
  * @author Dennis Rijsdijk <hello@dennis.gg>
