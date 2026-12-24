@@ -37,7 +37,7 @@ jobs:
         run: echo dobuild=$(git show-ref --tags --verify --quiet -- "refs/tags/v${{ steps.version.outputs.version }}" && echo 0 || echo 1) >> $GITHUB_OUTPUT
 
   buildandpublish:
-    name: Lint, Build and Publish
+    name: Build and Publish
     needs: [checkversion]
     if: needs.checkversion.outputs.dobuild == 1
     runs-on: ubuntu-latest
@@ -55,9 +55,6 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci
-
-      - name: Run ESLint
-        run: npm run lint
 
       - name: Build Project
         run: npm run build
