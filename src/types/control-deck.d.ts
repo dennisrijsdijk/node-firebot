@@ -11,7 +11,7 @@ export type KnownControlDeckData = {
 }
 
 export type ControlDeckControlStateUpdated = {
-    deckid: string;
+    deckId: string;
     controlId: string;
     state: unknown;
 }
