@@ -1,9 +1,5 @@
 import { ApiRoute } from "../api-route";
-
-export type FirebotFont = {
-    name: string;
-    format: "truetype" | "opentype" | "woff" | "woff2";
-};
+import type { FirebotFont } from "../types/fonts";
 
 export class FontsRoute extends ApiRoute {
     /**

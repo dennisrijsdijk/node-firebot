@@ -1,11 +1,5 @@
-import { CommandDefinition } from "./commands";
-import { Counter } from "./counters";
-import { WebsocketCustomRole } from "./custom-roles";
+import { CommandDefinition, Counter, CustomRole, EffectQueueConfig, PresetEffectList, Quote, Timer } from "@crowbartools/firebot-types";
 import { WebsocketCustomVariable } from "./custom-variables";
-import { WebsocketPresetEffectList } from "./effects";
-import { EffectQueueConfig } from "./queues";
-import { WebsocketQuote } from "./quotes";
-import { Timer } from "./timers";
 import { ViewerMetadataUpdate } from "./viewers";
 
 export type WebsocketEvents = {
@@ -15,9 +9,9 @@ export type WebsocketEvents = {
     "counter:created": Counter;
     "counter:updated": Counter;
     "counter:deleted": Counter;
-    "custom-role:created": WebsocketCustomRole;
-    "custom-role:updated": WebsocketCustomRole;
-    "custom-role:deleted": WebsocketCustomRole;
+    "custom-role:created": CustomRole;
+    "custom-role:updated": CustomRole;
+    "custom-role:deleted": CustomRole;
     "custom-variable:created": WebsocketCustomVariable;
     "custom-variable:updated": WebsocketCustomVariable;
     "custom-variable:deleted": WebsocketCustomVariable;
@@ -25,12 +19,12 @@ export type WebsocketEvents = {
     "effect-queue:updated": EffectQueueConfig;
     "effect-queue:deleted": EffectQueueConfig;
     "effect-queue:length-updated": { id: string, length: number };
-    "preset-effect-list:created": WebsocketPresetEffectList;
-    "preset-effect-list:updated": WebsocketPresetEffectList;
-    "preset-effect-list:deleted": WebsocketPresetEffectList;
-    "quote:created": WebsocketQuote;
-    "quote:updated": WebsocketQuote;
-    "quote:deleted": WebsocketQuote;
+    "preset-effect-list:created": PresetEffectList;
+    "preset-effect-list:updated": PresetEffectList;
+    "preset-effect-list:deleted": PresetEffectList;
+    "quote:created": Quote;
+    "quote:updated": Quote;
+    "quote:deleted": Quote;
     "timer:created": Timer;
     "timer:updated": Timer;
     "timer:deleted": Timer;

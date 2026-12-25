@@ -1,6 +1,7 @@
 import { ApiRoute } from "../api-route";
-import { CustomCommand, CommandDefinition, SystemCommand } from "../types/commands";
-import { MetadataWithUsername } from "../types/api";
+import type { CommandDefinition } from "@crowbartools/firebot-types";
+import type { CustomCommand, SystemCommand } from "../types/commands";
+import type { MetadataWithUsername } from "../types/api";
 
 export class CommandsRoute extends ApiRoute {
     private async getCommands(type: "custom" | "system"): Promise<CustomCommand[] | SystemCommand[]> {

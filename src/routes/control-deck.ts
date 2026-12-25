@@ -1,6 +1,6 @@
 import { ApiRoute } from "../api-route";
-import { ControlDeckOverview, ControlDeckSettings, KnownControlDeckActions, KnownControlDeckData } from "../types/control-deck";
-import { ControlDeckView } from "@crowbartools/firebot-types";
+import type { ControlDeckOverview, ControlDeckSettings, KnownControlDeckActions, KnownControlDeckData } from "../types/control-deck";
+import type { ControlDeckView } from "@crowbartools/firebot-types";
 
 export class ControlDeckRoute extends ApiRoute {
     public controlDeckPin: string = "";

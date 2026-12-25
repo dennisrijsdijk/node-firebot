@@ -1,5 +1,6 @@
 import { ApiRoute } from "../api-route";
-import type { SimpleCounter, Counter, UpdateCounterResponse } from "../types/counters";
+import type { Counter } from "@crowbartools/firebot-types";
+import type { SimpleCounter, UpdateCounterResponse } from "../types/counters";
 
 export class CountersRoute extends ApiRoute {
     /**

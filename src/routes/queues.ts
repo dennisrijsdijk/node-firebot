@@ -1,6 +1,5 @@
 import { ApiRoute } from "../api-route";
-import type { EffectQueueConfig } from "../types/queues";
-import { EffectList } from "../types/effects";
+import type { EffectList, EffectQueueConfig } from "@crowbartools/firebot-types";
 
 export class QueuesRoute extends ApiRoute {
     /**

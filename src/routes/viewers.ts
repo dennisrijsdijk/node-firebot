@@ -1,5 +1,6 @@
 import { ApiRoute } from "../api-route";
-import { BasicViewer, ExportViewer, SpecificViewer, ViewerCustomRole } from "../types/viewers";
+import type { BasicViewer } from "@crowbartools/firebot-types";
+import type { ExportViewer, SpecificViewer, ViewerCustomRole } from "../types/viewers";
 
 export class ViewersRoute extends ApiRoute {
     /**

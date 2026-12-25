@@ -1,5 +1,5 @@
 import { ApiRoute } from "../api-route";
-import { CustomRole } from "../types/custom-roles";
+import type { CustomRole } from "@crowbartools/firebot-types";
 
 export class CustomRolesRoute extends ApiRoute {
     /**

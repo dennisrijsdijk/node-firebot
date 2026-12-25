@@ -1,6 +1,6 @@
 import { EventEmitter } from "events";
-import { WebsocketMessage } from "../types/websocket";
-import { ControlDeckWebsocketEvents } from "../types/control-deck";
+import type { WebsocketMessage } from "../types/websocket";
+import type { ControlDeckWebsocketEvents } from "../types/control-deck";
 import { GenericFirebotWebSocket } from "../generic-firebot-websocket";
 
 export class ControlDeckEvents extends GenericFirebotWebSocket {

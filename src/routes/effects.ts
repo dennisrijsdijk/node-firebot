@@ -1,5 +1,6 @@
 import { ApiRoute } from "../api-route";
-import { FirebotEffect, EffectList, RunEffectsMetadata, PresetEffectList } from "../types/effects";
+import type { EffectDefinition, EffectList } from "@crowbartools/firebot-types";
+import type { RunEffectsMetadata, APIPresetEffectList } from "../types/effects";
 
 export class EffectsRoute extends ApiRoute {
     /**
@@ -8,8 +9,8 @@ export class EffectsRoute extends ApiRoute {
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
      * @returns {FirebotEffect[]} An array of effects.
      */
-    async getEffects(): Promise<FirebotEffect[]> {
-        return this.fetch("GET", `${this.baseUrl}/effects`).then(res => res.json()) as Promise<FirebotEffect[]>;
+    async getEffects(): Promise<EffectDefinition[]> {
+        return this.fetch("GET", `${this.baseUrl}/effects`).then(res => res.json()) as Promise<EffectDefinition[]>;
     }
 
     /**
@@ -19,9 +20,9 @@ export class EffectsRoute extends ApiRoute {
      * @param effectId - The ID of the effect to retrieve.
      * @returns {FirebotEffect} The details of the specified effect.
      */
-    async getEffect(effectId: string): Promise<FirebotEffect> {
+    async getEffect(effectId: string): Promise<EffectDefinition> {
         return this.fetch("GET", `${this.baseUrl}/effects/${effectId}`)
-            .then(res => res.json()) as Promise<FirebotEffect>;
+            .then(res => res.json()) as Promise<EffectDefinition>;
     }
 
     /**
@@ -42,10 +43,10 @@ export class EffectsRoute extends ApiRoute {
      * Fetches the list of preset effect lists from the Firebot API.
      *
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
-     * @returns {PresetEffectList[]} An array of preset effect lists.
+     * @returns {APIPresetEffectList[]} An array of preset effect lists.
      */
-    async getPresetEffectLists(): Promise<PresetEffectList[]> {
-        return this.fetch("GET", `${this.baseUrl}/effects/preset`).then(res => res.json()) as Promise<PresetEffectList[]>;
+    async getPresetEffectLists(): Promise<APIPresetEffectList[]> {
+        return this.fetch("GET", `${this.baseUrl}/effects/preset`).then(res => res.json()) as Promise<APIPresetEffectList[]>;
     }
 
     /**

@@ -1,5 +1,5 @@
 import { EventEmitter } from "events";
-import { WebsocketEvents, WebsocketMessage } from "../types/websocket";
+import type { WebsocketEvents, WebsocketMessage } from "../types/websocket";
 import { GenericFirebotWebSocket } from "../generic-firebot-websocket";
 
 export class FirebotWebSocket extends GenericFirebotWebSocket {
