@@ -1,15 +1,15 @@
 import { ApiRoute } from "../api-route";
-import { NewQuote, Quote } from "../types/quotes";
+import type { Quote, FormattedQuote } from "@crowbartools/firebot-types";
 
 export class QuotesRoute extends ApiRoute {
     /**
      * Fetches the list of quotes from the Firebot API.
      *
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
-     * @returns {Quote[]} An array of quotes.
+     * @returns {FormattedQuote[]} An array of quotes.
      */
-    async getQuotes(): Promise<Quote[]> {
-        return this.fetch("GET", `${this.baseUrl}/quotes`).then(res => res.json()) as Promise<Quote[]>;
+    async getQuotes(): Promise<FormattedQuote[]> {
+        return this.fetch("GET", `${this.baseUrl}/quotes`).then(res => res.json()) as Promise<FormattedQuote[]>;
     }
 
     /**
@@ -17,10 +17,10 @@ export class QuotesRoute extends ApiRoute {
      *
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
      * @param quoteId - The ID of the quote to retrieve.
-     * @returns {Quote} The details of the specified quote.
+     * @returns {FormattedQuote} The details of the specified quote.
      */
-    async getQuote(quoteId: number): Promise<Quote> {
-        return this.fetch("GET", `${this.baseUrl}/quotes/${quoteId}`).then(res => res.json()) as Promise<Quote>;
+    async getQuote(quoteId: number): Promise<FormattedQuote> {
+        return this.fetch("GET", `${this.baseUrl}/quotes/${quoteId}`).then(res => res.json()) as Promise<FormattedQuote>;
     }
 
     /**
@@ -28,10 +28,10 @@ export class QuotesRoute extends ApiRoute {
      *
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
      * @param quote - The quote data to create.
-     * @returns {Quote} The created quote.
+     * @returns {FormattedQuote} The created quote.
      */
-    async createQuote(quote: NewQuote): Promise<Quote> {
-        return this.fetch("POST", `${this.baseUrl}/quotes`, quote).then(res => res.json()) as Promise<Quote>;
+    async createQuote(quote: Quote): Promise<FormattedQuote> {
+        return this.fetch("POST", `${this.baseUrl}/quotes`, quote).then(res => res.json()) as Promise<FormattedQuote>;
     }
 
     /**
@@ -39,17 +39,11 @@ export class QuotesRoute extends ApiRoute {
      *
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
      * @param quote - The quote data to create or edit.
-     * @returns {Quote} The created or edited quote.
+     * @returns {FormattedQuote} The created or edited quote.
      */
-    async addOrEditQuote(quote: Quote): Promise<Quote> {
-        const firebotFormattedQuote: { id?: number, _id: number } = {
-            ...quote,
-            _id: quote.id
-        };
-        delete firebotFormattedQuote.id;
-
-        return this.fetch("PUT", `${this.baseUrl}/quotes/${firebotFormattedQuote._id}`, firebotFormattedQuote)
-            .then(res => res.json()) as Promise<Quote>;
+    async addOrEditQuote(quote: Quote): Promise<FormattedQuote> {
+        return this.fetch("PUT", `${this.baseUrl}/quotes/${quote._id}`, quote)
+            .then(res => res.json()) as Promise<FormattedQuote>;
     }
 
     /**
@@ -58,11 +52,11 @@ export class QuotesRoute extends ApiRoute {
      * @throws {Error} If the API response indicates an error or a connection issue occurs.
      * @param quoteId - The ID of the quote to update.
      * @param quoteUpdates - The partial quote data to update. Only the provided fields will be updated.
-     * @returns {Quote} The updated quote.
+     * @returns {FormattedQuote} The updated quote.
      */
-    async updateQuote(quoteId: number, quoteUpdates: Partial<Quote>): Promise<Quote> {
+    async updateQuote(quoteId: number, quoteUpdates: Partial<Quote>): Promise<FormattedQuote> {
         return this.fetch("PATCH", `${this.baseUrl}/quotes/${quoteId}`, quoteUpdates)
-            .then(res => res.json()) as Promise<Quote>;
+            .then(res => res.json()) as Promise<FormattedQuote>;
     }
 
     /**

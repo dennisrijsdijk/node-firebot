@@ -7,7 +7,7 @@ on:
 
 jobs:
   job:
-    name: Lint and Build
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - name: Setup Nodejs
@@ -23,9 +23,6 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci
-
-      - name: Run ESLint
-        run: npm run lint
 
       - name: Build Library
         run: npm run build

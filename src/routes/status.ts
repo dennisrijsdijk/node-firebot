@@ -1,10 +1,5 @@
 import { ApiRoute } from "../api-route";
-
-export type StatusResponse = {
-    connections: {
-        chat: boolean;
-    };
-};
+import type { StatusResponse } from "../types/status";
 
 export class StatusRoute extends ApiRoute {
     /**

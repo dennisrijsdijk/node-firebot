@@ -1,5 +1,6 @@
 import { ApiRoute } from "../api-route";
-import { Currency, TopCurrencyViewer } from "../types/currency";
+import type { Currency } from "@crowbartools/firebot-types";
+import type { TopCurrencyViewer } from "../types/currency";
 
 export class CurrencyRoute extends ApiRoute {
     /**

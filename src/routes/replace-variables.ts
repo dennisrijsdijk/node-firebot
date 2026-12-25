@@ -1,5 +1,5 @@
 import { ApiRoute } from "../api-route";
-import { ReplaceVariable } from "../types/replace-variables";
+import type { ReplaceVariable } from "@crowbartools/firebot-types";
 
 export class ReplaceVariablesRoute extends ApiRoute {
     /**

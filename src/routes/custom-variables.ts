@@ -1,5 +1,5 @@
 import { ApiRoute } from "../api-route";
-import { CustomVariable, FirebotCustomVariable } from "../types/custom-variables";
+import type { CustomVariable, FirebotCustomVariable } from "../types/custom-variables";
 
 export class CustomVariablesRoute extends ApiRoute {
     /**

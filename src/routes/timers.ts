@@ -1,5 +1,6 @@
 import { ApiRoute } from "../api-route";
-import type { SimpleTimer, Timer } from "../types/timers";
+import type { SimpleTimer } from "../types/timers";
+import type { Timer } from "@crowbartools/firebot-types";
 
 export class TimersRoute extends ApiRoute {
     /**

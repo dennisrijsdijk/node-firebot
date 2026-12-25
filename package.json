@@ -1,6 +1,6 @@
 {
   "name": "@dennisrijsdijk/node-firebot",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Abstraction over the Firebot REST API and Websocket",
   "license": "MIT",
   "author": "dennisrijsdijk",
@@ -26,26 +26,17 @@
     "./dist/node-firebot.cjs.map"
   ],
   "scripts": {
-    "build": "node build.js && dts-bundle-generator -o ./dist/node-firebot.d.ts ./src/index.ts",
-    "prepublishOnly": "npm run build",
-    "lint": "eslint --config eslint.config.mjs"
+    "build": "tsdown",
+    "build:dev": "tsdown --minify false",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "@stylistic/eslint-plugin": "^5.6.1",
-    "@tsconfig/node20": "^20.1.8",
-    "@types/node": "^25.0.3",
-    "@types/ws": "^8.18.1",
-    "@typescript-eslint/parser": "^8.50.0",
-    "dts-bundle-generator": "^9.5.1",
-    "esbuild": "^0.27.2",
-    "eslint": "^9.39.2",
-    "rimraf": "^6.1.2",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.50.0"
+    "@crowbartools/firebot-types": "^5.67.1",
+    "@types/node": "^22.19.21",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.1.2"
   },
-  "dependencies": {
-    "ws": "^8.18.3"
+  "engines": {
+    "node": ">=22.0.0"
   }
 }
