@@ -15,7 +15,6 @@ import { StatusRoute } from "./routes/status";
 import { TimersRoute } from "./routes/timers";
 import { ViewersRoute } from "./routes/viewers";
 import { FirebotWebSocket } from "./routes/firebot-websocket";
-import type { ApiRoute } from "./api-route";
 
 export class FirebotClient {
     private host: string;
@@ -143,4 +142,16 @@ export class FirebotClient {
     }
 }
 
-export type { ApiRoute };
+export type * from "./types/api";
+export type * from "./types/commands";
+export type * from "./types/control-deck";
+export type * from "./types/counters";
+export type * from "./types/currency";
+export type * from "./types/custom-variables";
+export type * from "./types/effects";
+export type * from "./types/fonts";
+export type * from "./types/status";
+export type * from "./types/timers";
+export type * from "./types/viewers";
+export type * from "./types/websocket";
+export type * from "./api-route";
