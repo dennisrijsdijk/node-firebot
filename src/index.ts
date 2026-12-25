@@ -7,6 +7,7 @@ import { CustomRolesRoute } from "./routes/custom-roles";
 import { CustomVariablesRoute } from "./routes/custom-variables";
 import { EffectsRoute } from "./routes/effects";
 import { FontsRoute } from "./routes/fonts";
+import { PluginsRoute } from "./routes/plugins";
 import { QueuesRoute } from "./routes/queues";
 import { QuotesRoute } from "./routes/quotes";
 import { ReplaceVariablesRoute } from "./routes/replace-variables";
@@ -30,6 +31,7 @@ export class FirebotClient {
     private _customVariablesRoute: CustomVariablesRoute;
     private _effectsRoute: EffectsRoute;
     private _fontsRoute: FontsRoute;
+    private _pluginsRoute: PluginsRoute;
     private _queuesRoute: QueuesRoute;
     private _quotesRoute: QuotesRoute;
     private _replaceVariablesRoute: ReplaceVariablesRoute;
@@ -74,6 +76,10 @@ export class FirebotClient {
 
     get fonts(): FontsRoute {
         return this._fontsRoute;
+    }
+
+    get plugins(): PluginsRoute {
+        return this._pluginsRoute;
     }
 
     get queues(): QueuesRoute {
@@ -124,6 +130,7 @@ export class FirebotClient {
         this._customVariablesRoute = new CustomVariablesRoute(this, this.baseUrl);
         this._effectsRoute = new EffectsRoute(this, this.baseUrl);
         this._fontsRoute = new FontsRoute(this, this.baseUrl);
+        this._pluginsRoute = new PluginsRoute(this, this.baseUrl);
         this._queuesRoute = new QueuesRoute(this, this.baseUrl);
         this._quotesRoute = new QuotesRoute(this, this.baseUrl);
         this._replaceVariablesRoute = new ReplaceVariablesRoute(this, this.baseUrl);
