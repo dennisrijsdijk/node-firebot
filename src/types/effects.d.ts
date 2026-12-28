@@ -3,8 +3,3 @@ export type APIPresetEffectList = {
     name: string;
     args: string[];
 };
-
-export type RunEffectsMetadata = {
-    username?: string;
-    [x: string]: unknown;
-};

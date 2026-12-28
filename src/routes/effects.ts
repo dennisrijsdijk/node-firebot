@@ -1,6 +1,6 @@
 import { ApiRoute } from "../api-route";
-import type { EffectDefinition, EffectList } from "@crowbartools/firebot-types";
-import type { RunEffectsMetadata, APIPresetEffectList } from "../types/effects";
+import type { EffectDefinition } from "@crowbartools/firebot-types";
+import type { APIPresetEffectList } from "../types/effects";
 
 export class EffectsRoute extends ApiRoute {
     /**
@@ -23,20 +23,6 @@ export class EffectsRoute extends ApiRoute {
     async getEffect(effectId: string): Promise<EffectDefinition> {
         return this.fetch("GET", `${this.baseUrl}/effects/${effectId}`)
             .then(res => res.json()) as Promise<EffectDefinition>;
-    }
-
-    /**
-     * Runs a list of effects with the provided metadata.
-     *
-     * @throws {Error} If the API response indicates an error or a connection issue occurs.
-     * @param effectList - The list of effects to run.
-     * @param metadata - Metadata about the trigger for the effects.
-     */
-    async runEffects(effectList: EffectList, metadata: RunEffectsMetadata) {
-        await this.fetch("POST", `${this.baseUrl}/effects`, {
-            effects: effectList,
-            triggerData: metadata
-        });
     }
 
     /**
